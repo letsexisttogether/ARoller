@@ -36,7 +36,7 @@ namespace ARLL::DualSense
                 continue;
             }
 
-            auto fileDesc = FileDescriptor{ filePath, O_RDONLY };
+            auto fileDesc = FileDescriptor{ filePath, O_RDWR };
 
             auto deviceInfo = hidraw_devinfo{};
 

@@ -40,6 +40,19 @@ auto main() -> std::int32_t
         }
 
         std::cout << "End of reading" << std::endl;
+
+        auto usbWriteReport = ARLL::DualSense::UsbWriteReport{};
+
+        usbWriteReport.ValidFlag1 |= 0x4;
+        usbWriteReport.LightbarRed = 0;
+        usbWriteReport.LightbarGreen = 255;
+        usbWriteReport.LightbarBlue = 0;
+
+        if (::write(*fileDesc, &usbWriteReport, sizeof(usbWriteReport)) == -1)
+        {
+            throw std::runtime_error{ "Write was not cool" };
+        }
+        std::cout << "Write is cool" << std::endl;
     } 
     catch (const std::exception& exp)
     {
