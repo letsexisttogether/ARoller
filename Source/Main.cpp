@@ -1,42 +1,65 @@
+#include <cstddef>
+#include <fcntl.h>
 #include <iostream>
 #include <cstdint>
-#include <fstream>
-#include <linux/input.h>
+#include <array>
+#include <unistd.h>
 
-using namespace std::string_literals;
+#include <linux/hidraw.h>
+#include <sys/ioctl.h>
 
 auto main() -> std::int32_t
 {
-    std::cout << "Hello, ARoller" << std::endl;
-
     try
     {
-        auto controllerStream = std::fstream
-        { 
-            "/dev/input/event9",
-            std::ios::binary | std::ios::in
-        };
+        auto controllerFileDesc = ::open("/dev/hidraw4", O_RDONLY);
 
-        if (!controllerStream)
+        if (controllerFileDesc == -1)
         {
             throw std::runtime_error
             { 
-                "Can't open file for controller. State: "s + 
-                    std::to_string(controllerStream.rdstate())
+                "Can't open file for controller" 
             };
         }
 
-        auto inputEvent = input_event{};
+        auto deviceInfo = hidraw_devinfo{};
 
-        while (controllerStream.read(reinterpret_cast<char*>
-            (&inputEvent), sizeof(inputEvent)))
+        if (::ioctl(controllerFileDesc, HIDIOCGRAWINFO, &deviceInfo) == -1)
         {
-            std::cout << "EVENT FOUND:\n" << "Time: " << inputEvent.time.tv_sec
-                << "(s) Code: " << inputEvent.code << " Type: " 
-                << inputEvent.type << " Value: "<< inputEvent.value << '\n';
+            throw std::runtime_error
+            {
+                "Can't get controller info"
+            };
         }
-    }
-    catch (const std::exception& exp)
+
+        std::cout << "Bus type: " << deviceInfo.bustype << " Vendor: "
+            << deviceInfo.vendor << " Product: " << deviceInfo.product << '\n';
+
+        /*
+        while (true)
+        {
+            auto report = std::array<std::byte, 256>{};
+
+            const auto reportSize = ::read(controllerFileDesc,
+                report.data(), report.size());
+            
+            if (reportSize <= 0)
+            {
+                continue;
+            }
+
+            std::cout << "Report size: " << reportSize << '\n';
+
+            for (auto i = 0uz, end = static_cast<std::size_t>(reportSize);
+                i < end; ++i)
+            {
+                std::cout << static_cast<std::uint16_t>(report[i]) << ' ';
+            }
+            std::cout << '\n';
+
+        }
+        */
+    } catch (const std::exception& exp)
     {
         std::cout << "[ARoller::Error] " << exp.what() << std::endl;
 
