@@ -9,9 +9,10 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 
+
 namespace ARLL::DualSense
 {
-    auto GetFileDesctiptor() -> std::int32_t
+    auto GetFileDesctiptor() -> FileDescriptor
     {
         namespace fs = std::filesystem;
 
@@ -35,11 +36,11 @@ namespace ARLL::DualSense
                 continue;
             }
 
-            auto fileDesc = ::open(filePath.c_str(), O_RDONLY);
+            auto fileDesc = FileDescriptor{ filePath, O_RDONLY };
 
             auto deviceInfo = hidraw_devinfo{};
 
-            if (::ioctl(fileDesc, HIDIOCGRAWINFO, &deviceInfo) == -1)
+            if (::ioctl(*fileDesc, HIDIOCGRAWINFO, &deviceInfo) == -1)
             {
                 continue;
             }
@@ -56,12 +57,10 @@ namespace ARLL::DualSense
             {
                 return fileDesc;
             }
-
-            ::close(fileDesc);
         }
 
         throw std::runtime_error{ "Can't find proper DualSense file" };
 
-        return -1;
+        return {};
     }
 };

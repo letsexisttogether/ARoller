@@ -14,13 +14,13 @@ auto main() -> std::int32_t
 {
     try
     {
-        const auto fileDesc = ARLL::DualSense::GetFileDesctiptor();
+        auto fileDesc = ARLL::DualSense::GetFileDesctiptor();
 
         while (true)
         {
             auto report = std::array<std::byte, 256>{};
 
-            const auto reportSize = ::read(fileDesc,
+            const auto reportSize = ::read(*fileDesc,
                 report.data(), report.size());
             
             if (reportSize <= 0)

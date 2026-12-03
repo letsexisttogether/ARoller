@@ -2,7 +2,9 @@
 
 #include <cstdint>
 
+#include "General/FileDesctiptor.hpp"
+
 namespace ARLL::DualSense
 {
-    auto GetFileDesctiptor() -> std::int32_t;
+    auto GetFileDesctiptor() -> FileDescriptor;
 };
