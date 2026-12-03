@@ -25,7 +25,7 @@ namespace ARLL
         {
             throw std::runtime_error
             { 
-                "Can't open file \""s + filePath.c_str()
+                "Can't open file \""s + filePath.c_str() + "\""
             };
         }
     }

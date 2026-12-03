@@ -8,7 +8,8 @@
 #include <linux/hidraw.h>
 #include <sys/ioctl.h>
 
-#include <Controllers/DualSense/General.hpp>
+#include "Controllers/DualSense/General.hpp"
+#include "Controllers/DualSense/Reports.hpp"
 
 auto main() -> std::int32_t
 {
@@ -16,12 +17,14 @@ auto main() -> std::int32_t
     {
         auto fileDesc = ARLL::DualSense::GetFileDesctiptor();
 
+        auto usbReadReport = ARLL::DualSense::UsbReadReport{};
+
         while (true)
         {
             auto report = std::array<std::byte, 256>{};
 
             const auto reportSize = ::read(*fileDesc,
-                report.data(), report.size());
+                &usbReadReport, sizeof(usbReadReport));
             
             if (reportSize <= 0)
             {
@@ -30,15 +33,15 @@ auto main() -> std::int32_t
 
             std::cout << "Report size: " << reportSize << '\n';
 
-            for (auto i = 0uz, end = static_cast<std::size_t>(reportSize);
-                i < end; ++i)
+            if (usbReadReport.L2)
             {
-                std::cout << static_cast<std::uint16_t>(report[i]) << ' ';
+                break;
             }
-            std::cout << '\n';
-
         }
-    } catch (const std::exception& exp)
+
+        std::cout << "End of reading" << std::endl;
+    } 
+    catch (const std::exception& exp)
     {
         std::cout << "[ARoller::Error] " << exp.what() << std::endl;
 
