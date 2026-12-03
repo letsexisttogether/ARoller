@@ -17,6 +17,8 @@ namespace ARLL
 
         ~FileDescriptor();
 
+        auto IsDescEmpty() const noexcept -> bool;
+
         auto operator = (const FileDescriptor&)
             -> FileDescriptor& = delete;
         auto operator = (FileDescriptor&&)

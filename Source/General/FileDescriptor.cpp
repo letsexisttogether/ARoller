@@ -21,7 +21,7 @@ namespace ARLL
         const std::uint32_t flags) 
         : m_RawDesc{ ::open(filePath.c_str(), flags) }
     {
-        if (m_RawDesc == s_EmptyDescCode)
+        if (IsDescEmpty())
         {
             throw std::runtime_error
             { 
@@ -32,10 +32,15 @@ namespace ARLL
 
     FileDescriptor::~FileDescriptor()
     {
-        if (m_RawDesc != s_EmptyDescCode)
+        if (!IsDescEmpty())
         {
             ::close(m_RawDesc);
         }
+    }
+
+    auto FileDescriptor::IsDescEmpty() const noexcept -> bool
+    {
+        return m_RawDesc == s_EmptyDescCode;
     }
 
     auto FileDescriptor::operator * () -> std::int32_t
