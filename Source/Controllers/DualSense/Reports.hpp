@@ -45,9 +45,9 @@ namespace ARLL::DualSense
 
         std::uint8_t Reserved3[12]{};
 
-        std::uint8_t Status[3]{};
+        std::uint8_t Status{};
 
-        std::uint8_t Reserved4[8]{};
+        std::uint8_t Reserved4[10]{};
     };
     static_assert(sizeof(UsbReadReport) == 64);
 
