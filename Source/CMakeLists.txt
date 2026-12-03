@@ -6,3 +6,4 @@ add_executable(${APP_NAME}
 target_include_directories(${APP_NAME}
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
+add_subdirectory(Controllers)

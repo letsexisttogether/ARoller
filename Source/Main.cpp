@@ -8,39 +8,19 @@
 #include <linux/hidraw.h>
 #include <sys/ioctl.h>
 
+#include <Controllers/DualSense/General.hpp>
+
 auto main() -> std::int32_t
 {
     try
     {
-        auto controllerFileDesc = ::open("/dev/hidraw4", O_RDONLY);
+        const auto fileDesc = ARLL::DualSense::GetFileDesctiptor();
 
-        if (controllerFileDesc == -1)
-        {
-            throw std::runtime_error
-            { 
-                "Can't open file for controller" 
-            };
-        }
-
-        auto deviceInfo = hidraw_devinfo{};
-
-        if (::ioctl(controllerFileDesc, HIDIOCGRAWINFO, &deviceInfo) == -1)
-        {
-            throw std::runtime_error
-            {
-                "Can't get controller info"
-            };
-        }
-
-        std::cout << "Bus type: " << deviceInfo.bustype << " Vendor: "
-            << deviceInfo.vendor << " Product: " << deviceInfo.product << '\n';
-
-        /*
         while (true)
         {
             auto report = std::array<std::byte, 256>{};
 
-            const auto reportSize = ::read(controllerFileDesc,
+            const auto reportSize = ::read(fileDesc,
                 report.data(), report.size());
             
             if (reportSize <= 0)
@@ -58,7 +38,6 @@ auto main() -> std::int32_t
             std::cout << '\n';
 
         }
-        */
     } catch (const std::exception& exp)
     {
         std::cout << "[ARoller::Error] " << exp.what() << std::endl;
