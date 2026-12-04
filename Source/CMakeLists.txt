@@ -6,6 +6,9 @@ add_executable(${APP_NAME}
 target_include_directories(${APP_NAME}
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
+target_link_libraries(${APP_NAME}
+    PRIVATE hidapi::hidapi)
+
 add_subdirectory(Application)
 add_subdirectory(General)
 add_subdirectory(Controllers)

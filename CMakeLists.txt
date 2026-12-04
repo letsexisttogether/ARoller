@@ -7,4 +7,5 @@ project(AGuesser)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin)
 
+add_subdirectory(Dependencies)
 add_subdirectory(Source)
