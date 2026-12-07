@@ -6,6 +6,9 @@ namespace ASYS
     #define ASYSDeclareGet(type, name)                                      \
         auto Get##name() const noexcept -> type
 
+    #define ASYSDeclareIsGet(type, name)                                    \
+        auto Is##name() const noexcept -> bool
+
     #define ASYSDeclareSet(type, name)                                      \
         auto Set##name(const type name) -> void
 
@@ -13,10 +16,17 @@ namespace ASYS
         ASYSDeclareGet(type, name);                                         \
         ASYSDeclareSet(type, name)                     
 
-    #define ASYSDefineGet(className, name, code)                      \
-        auto className::Get##name() const noexcept                          \
-            -> decltype(className::Get##name())\
+    #define ASYSDefineGetPrivate(getName, className, name, code)            \
+        auto className::getName##name() const noexcept                      \
+            -> decltype(className::getName##name())                         \
         {                                                                   \
             return code;                                                    \
         }
+
+
+    #define ASYSDefineGet(className, name, code)                            \
+        ASYSDefineGetPrivate(Get, className, name, code)                    \
+
+    #define ASYSDefineIsGet(className, name, code)                          \
+        ASYSDefineGetPrivate(Is, className, name, code)
 };

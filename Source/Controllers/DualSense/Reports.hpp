@@ -34,34 +34,32 @@ namespace ARLL::DualSense
 
         ASYSDeclareGet(std::uint8_t, SequenceNumber);
 
-        ASYSDeclareGet(bool, DPadUp);
-        ASYSDeclareGet(bool, DPadRight);
-        ASYSDeclareGet(bool, DPadDown);
-        ASYSDeclareGet(bool, DPadLeft);
-        ASYSDeclareGet(bool, IsDPadNeutral);
+        ASYSDeclareIsGet(bool, DPadUp);
+        ASYSDeclareIsGet(bool, DPadRight);
+        ASYSDeclareIsGet(bool, DPadDown);
+        ASYSDeclareIsGet(bool, DPadLeft);
+        ASYSDeclareIsGet(bool, DPadNeutral);
 
-        ASYSDeclareGet(bool, IsSquarePressed);
-        ASYSDeclareGet(bool, IsCrossPressed);
-        ASYSDeclareGet(bool, IsCirclePressed);
-        ASYSDeclareGet(bool, IsTrianglePressed);
+        ASYSDeclareIsGet(bool, SquarePressed);
+        ASYSDeclareIsGet(bool, CrossPressed);
+        ASYSDeclareIsGet(bool, CirclePressed);
+        ASYSDeclareIsGet(bool, TrianglePressed);
 
-        ASYSDeclareGet(bool, DPadNeutral);
+        ASYSDeclareIsGet(bool, L1Pressed);
+        ASYSDeclareIsGet(bool, R1Pressed);
 
-        ASYSDeclareGet(bool, IsL1Pressed);
-        ASYSDeclareGet(bool, IsR1Pressed);
+        ASYSDeclareIsGet(bool, L2Pressed);
+        ASYSDeclareIsGet(bool, R2Pressed);
 
-        ASYSDeclareGet(bool, IsL2Pressed);
-        ASYSDeclareGet(bool, IsR2Pressed);
+        ASYSDeclareIsGet(bool, CreatePressed);
+        ASYSDeclareIsGet(bool, OptionsPressed);
 
-        ASYSDeclareGet(bool, IsCreatePressed);
-        ASYSDeclareGet(bool, IsOptionsPressed);
+        ASYSDeclareIsGet(bool, L3Pressed);
+        ASYSDeclareIsGet(bool, R3Pressed);
 
-        ASYSDeclareGet(bool, IsL3Pressed);
-        ASYSDeclareGet(bool, IsR3Pressed);
-
-        ASYSDeclareGet(bool, IsPSPressed);
-        ASYSDeclareGet(bool, IsTouchpadPressed);
-        ASYSDeclareGet(bool, IsMicMute);
+        ASYSDeclareIsGet(bool, PSPressed);
+        ASYSDeclareIsGet(bool, TouchpadPressed);
+        ASYSDeclareIsGet(bool, MicMute);
 
     private:
         auto GetButtonValue(const std::uint8_t index,

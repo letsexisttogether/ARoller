@@ -76,7 +76,7 @@ namespace ARLL
 
                 PrintPressedButtons(usbReadReport);
 
-                if (reportSize > 0 && usbReadReport.GetIsL2Pressed())
+                if (reportSize > 0 && usbReadReport.IsL2Pressed())
                 {
                     break;
                 }
@@ -164,31 +164,31 @@ namespace
             anyPressed = true;
         };
 
-        Print(report.GetDPadUp(),    "D-Pad Up");
-        Print(report.GetDPadRight(), "D-Pad Right");
-        Print(report.GetDPadDown(),  "D-Pad Down");
-        Print(report.GetDPadLeft(),  "D-Pad Left");
+        Print(report.IsDPadUp(),    "D-Pad Up");
+        Print(report.IsDPadRight(), "D-Pad Right");
+        Print(report.IsDPadDown(),  "D-Pad Down");
+        Print(report.IsDPadLeft(),  "D-Pad Left");
 
-        Print(report.GetIsSquarePressed(),   "Square");
-        Print(report.GetIsCrossPressed(),    "Cross");
-        Print(report.GetIsCirclePressed(),   "Circle");
-        Print(report.GetIsTrianglePressed(), "Triangle");
+        Print(report.IsSquarePressed(),   "Square");
+        Print(report.IsCrossPressed(),    "Cross");
+        Print(report.IsCirclePressed(),   "Circle");
+        Print(report.IsTrianglePressed(), "Triangle");
 
-        Print(report.GetIsL1Pressed(), "L1");
-        Print(report.GetIsR1Pressed(), "R1");
+        Print(report.IsL1Pressed(), "L1");
+        Print(report.IsR1Pressed(), "R1");
 
-        Print(report.GetIsL2Pressed(), "L2");
-        Print(report.GetIsR2Pressed(), "R2");
+        Print(report.IsL2Pressed(), "L2");
+        Print(report.IsR2Pressed(), "R2");
 
-        Print(report.GetIsCreatePressed(),  "Create");
-        Print(report.GetIsOptionsPressed(), "Options");
+        Print(report.IsCreatePressed(),  "Create");
+        Print(report.IsOptionsPressed(), "Options");
 
-        Print(report.GetIsL3Pressed(), "L3");
-        Print(report.GetIsR3Pressed(), "R3");
+        Print(report.IsL3Pressed(), "L3");
+        Print(report.IsR3Pressed(), "R3");
 
-        Print(report.GetIsPSPressed(),       "PS");
-        Print(report.GetIsTouchpadPressed(), "Touchpad");
-        Print(report.GetIsMicMute(),         "Mic");
+        Print(report.IsPSPressed(),       "PS");
+        Print(report.IsTouchpadPressed(), "Touchpad");
+        Print(report.IsMicMute(),         "Mic");
 
         if (!anyPressed)
         {
