@@ -28,6 +28,9 @@ namespace
 
     auto FetchRGB(const std::int32_t argc, const char* const * const argv) 
         -> RGB;
+
+    auto PrintPressedButtons(const ARLL::DualSense::UsbReadReport& report)
+        -> void;
 };
 
 namespace ARLL 
@@ -71,7 +74,9 @@ namespace ARLL
                 const auto reportSize = ::read(*fileDesc,
                     &usbReadReport, sizeof(usbReadReport));
 
-                if (reportSize > 0 && usbReadReport.L2)
+                PrintPressedButtons(usbReadReport);
+
+                if (reportSize > 0 && usbReadReport.GetIsL2Pressed())
                 {
                     break;
                 }
@@ -136,5 +141,60 @@ namespace
         }
 
         return rgb;
+    }
+
+    auto PrintPressedButtons(const ARLL::DualSense::UsbReadReport& report)
+        -> void
+    {
+        auto anyPressed = false;
+
+        const auto Print = [&anyPressed](const bool pressed, const char* name)
+        {
+            if (!pressed)
+            {
+                return;
+            }
+
+            if (anyPressed)
+            {
+                std::cout << " + ";
+            }
+
+            std::cout << name;
+            anyPressed = true;
+        };
+
+        Print(report.GetDPadUp(),    "D-Pad Up");
+        Print(report.GetDPadRight(), "D-Pad Right");
+        Print(report.GetDPadDown(),  "D-Pad Down");
+        Print(report.GetDPadLeft(),  "D-Pad Left");
+
+        Print(report.GetIsSquarePressed(),   "Square");
+        Print(report.GetIsCrossPressed(),    "Cross");
+        Print(report.GetIsCirclePressed(),   "Circle");
+        Print(report.GetIsTrianglePressed(), "Triangle");
+
+        Print(report.GetIsL1Pressed(), "L1");
+        Print(report.GetIsR1Pressed(), "R1");
+
+        Print(report.GetIsL2Pressed(), "L2");
+        Print(report.GetIsR2Pressed(), "R2");
+
+        Print(report.GetIsCreatePressed(),  "Create");
+        Print(report.GetIsOptionsPressed(), "Options");
+
+        Print(report.GetIsL3Pressed(), "L3");
+        Print(report.GetIsR3Pressed(), "R3");
+
+        Print(report.GetIsPSPressed(),       "PS");
+        Print(report.GetIsTouchpadPressed(), "Touchpad");
+        Print(report.GetIsMicMute(),         "Mic");
+
+        if (!anyPressed)
+        {
+            std::cout << "No buttons pressed";
+        }
+
+        std::cout << '\n';
     }
 };
