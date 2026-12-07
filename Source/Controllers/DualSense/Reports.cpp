@@ -39,8 +39,8 @@ namespace ARLL::DualSense
     ASYSDefineGet(UsbReadReport, IsR3Pressed, GetSpecialButtonValue(7));
 
     ASYSDefineGet(UsbReadReport, IsPSPressed, GetUniqueButtonValue(0));
-    ASYSDefineGet(UsbReadReport, IsTouchpadPressed, GetUniqueButtonValue(0));
-    ASYSDefineGet(UsbReadReport, IsMicMute, GetUniqueButtonValue(0));
+    ASYSDefineGet(UsbReadReport, IsTouchpadPressed, GetUniqueButtonValue(1));
+    ASYSDefineGet(UsbReadReport, IsMicMute, GetUniqueButtonValue(2));
 
     auto UsbReadReport::GetButtonValue(const std::uint8_t index,
         const std::uint8_t bit) const noexcept -> bool
