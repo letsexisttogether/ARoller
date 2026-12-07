@@ -21,10 +21,10 @@ namespace ARLL::DualSense
     ASYSDefineGet(UsbReadReport, DPadLeft, GetDPadButtonValue(5, 6, 7));
     ASYSDefineGet(UsbReadReport, IsDPadNeutral, GetDPadButtonValue(8));
 
-    ASYSDefineGet(UsbReadReport, IsSquarePressed, GetNormalButtonValue(3));
-    ASYSDefineGet(UsbReadReport, IsCrossPressed, GetNormalButtonValue(4));
-    ASYSDefineGet(UsbReadReport, IsCirclePressed, GetNormalButtonValue(5));
-    ASYSDefineGet(UsbReadReport, IsTrianglePressed, GetNormalButtonValue(6));
+    ASYSDefineGet(UsbReadReport, IsSquarePressed, GetNormalButtonValue(4));
+    ASYSDefineGet(UsbReadReport, IsCrossPressed, GetNormalButtonValue(5));
+    ASYSDefineGet(UsbReadReport, IsCirclePressed, GetNormalButtonValue(6));
+    ASYSDefineGet(UsbReadReport, IsTrianglePressed, GetNormalButtonValue(7));
 
     ASYSDefineGet(UsbReadReport, IsL1Pressed, GetSpecialButtonValue(0));
     ASYSDefineGet(UsbReadReport, IsR1Pressed, GetSpecialButtonValue(1));
