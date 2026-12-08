@@ -17,7 +17,7 @@ namespace ARLL::DualSense
     };
     static_assert(sizeof(TouchPoint) == 4);
 
-    class UsbReadReport
+    struct UsbReadReport
     {
     public:
         ASYSDeclareGet(std::uint8_t, ID);
