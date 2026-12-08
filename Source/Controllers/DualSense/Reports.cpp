@@ -68,6 +68,7 @@ namespace ARLL::DualSense
     {
         return GetButtonValue(1, bit);
     }
+
     auto UsbReadReport::GetUniqueButtonValue(const std::uint8_t bit)
         const noexcept -> bool
     {

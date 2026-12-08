@@ -76,7 +76,7 @@ namespace ARLL
 
                 PrintPressedButtons(usbReadReport);
 
-                if (reportSize > 0 && usbReadReport.IsL2Pressed())
+                if (reportSize > 0 && usbReadReport.GetL2Analogue() > 128)
                 {
                     break;
                 }
@@ -163,6 +163,9 @@ namespace
             std::cout << name;
             anyPressed = true;
         };
+
+        std::cout << "Sequence: " << static_cast<std::uint16_t>
+            (report.GetSequenceNumber()) << ' ';
 
         Print(report.IsDPadUp(),    "D-Pad Up");
         Print(report.IsDPadRight(), "D-Pad Right");

@@ -1,9 +1,8 @@
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
-#include "Utility/GSetters.hpp"
+#include <ASYS/Methods/GSetters.hpp>
 
 #pragma pack(push, 1)
 
